@@ -1,0 +1,28 @@
+prometheus.scrape "autoworth" {
+
+  targets = [{
+    "__address__" = sys.env("METRICS_TARGET"),
+    "job" = "autoworth",
+  }]
+
+  metrics_path    = "/metrics"
+  scrape_interval = "15s"
+
+  forward_to = [prometheus.remote_write.grafana.receiver]
+}
+
+
+prometheus.remote_write "grafana" {
+
+  endpoint {
+
+    url = sys.env("GRAFANA_URL")
+
+    basic_auth {
+      username = sys.env("GRAFANA_USERNAME")
+      password = sys.env("GRAFANA_TOKEN")
+    }
+
+  }
+
+}

@@ -11,6 +11,7 @@ import seaborn as sns
 import streamlit as st
 
 import car_recommendation as cr
+from monitoring import start_monitoring, monitor_call
 
 st.set_page_config(
     page_title="AutoWorth AI — Used Car Price Prediction & Recommender",
@@ -669,7 +670,12 @@ def render_prediction(train_ref, pipe, eval_data=None):
                 options=train_ref,
                 return_details=True,
             )
-            est_price = cr.predict_car_price(validated, pipe)
+            est_price = monitor_call(
+                "prediction",
+                cr.predict_car_price,
+                validated,
+                pipe
+            )
 
             for note in details["notices"]:
                 st.info(note)
@@ -823,7 +829,9 @@ def render_recommendation(catalog, options, pipe):
         show_manual = st.checkbox("Show listings requiring manual review", value=False)
 
     try:
-        normal_df, review_df, stats = cr.recommend_cars(
+        normal_df, review_df, stats = monitor_call(
+            "recommendation",
+            cr.recommend_cars,
             max_budget=max_budget,
             brand=brand,
             model=model,
@@ -1092,6 +1100,7 @@ def render_performance(eval_data, pipe, model_config):
 # Main App Router
 # ---------------------------------------------------------------------------
 def main():
+    start_monitoring()
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
     try:

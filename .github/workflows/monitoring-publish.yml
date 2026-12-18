@@ -1,0 +1,37 @@
+name: Build and Push Monitoring Images
+
+on:
+  push:
+    branches:
+      - monitoring
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and Push AutoWorth App
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: nameless0101/uni-project-cars-ml:monitoring-app-v1
+
+      - name: Build and Push Monitoring Collector
+        uses: docker/build-push-action@v7
+        with:
+          context: ./monitoring
+          push: true
+          tags: nameless0101/uni-project-cars-ml:monitoring-collector-v1

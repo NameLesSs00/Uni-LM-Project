@@ -17,11 +17,12 @@ COPY car_recommendation.py app.py ./
 COPY models/ models/
 COPY data/train_cleaned.csv data/validation_cleaned.csv data/test_cleaned.csv data/
 COPY results/final_test_metrics.json results/test_predictions.csv results/model_benchmark.csv results/training_results.csv results/
+COPY monitoring.py ./
 
 RUN useradd --create-home --shell /bin/bash appuser && chown -R appuser:appuser /app
 USER appuser
 
-EXPOSE 8501
+EXPOSE 8501 8000
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health').read()" || exit 1
