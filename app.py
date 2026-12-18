@@ -342,12 +342,14 @@ HERO_CAR_SVG = """
 
 ICON_PREDICTION_SVG = """
 <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M16 14C16 9.58 20.48 6 26 6C31.52 6 36 9.58 36 14" stroke="#1E3A8A" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M26 14L31 10" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
-  <rect x="7" y="23" width="28" height="11" rx="4" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2.2"/>
-  <path d="M11 23L15 16H27L31 23" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2.2" stroke-linejoin="round"/>
-  <circle cx="13" cy="34" r="3.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
-  <circle cx="29" cy="34" r="3.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
+  <circle cx="35" cy="12" r="8" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2.2"/>
+  <path d="M30.5 14.5A5 5 0 0 1 39.5 14.5" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M35 12L39 8.5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="35" cy="12" r="1.5" fill="#1E3A8A"/>
+  <rect x="6" y="29" width="28" height="10" rx="3.5" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2.2"/>
+  <path d="M10 29L13.5 22H26.5L30 29" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="12" cy="39" r="3.2" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
+  <circle cx="28" cy="39" r="3.2" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
 </svg>
 """
 
