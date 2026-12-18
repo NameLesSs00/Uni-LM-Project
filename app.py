@@ -14,7 +14,6 @@ import car_recommendation as cr
 
 st.set_page_config(
     page_title="AutoWorth AI — Used Car Price Prediction & Recommender",
-    page_icon="🚗",
     layout="wide",
 )
 
@@ -411,7 +410,7 @@ def render_top_bar(badge_text: str):
     st.markdown(
         f"""
         <div class="top-bar">
-            <span class="top-bar-brand">AutoWorth AI 🚗</span>
+            <span class="top-bar-brand">AutoWorth AI</span>
             <span class="top-bar-pill">{badge_text}</span>
         </div>
         """,
@@ -564,7 +563,7 @@ def render_home(catalog, options):
 def render_prediction(train_ref, pipe, eval_data=None):
     render_top_bar("Car Price Prediction")
 
-    st.title("Car Price Prediction 🚗")
+    st.title("Car Price Prediction")
     st.caption("Enter the vehicle specifications below to estimate its historical UK price in GBP (£).")
 
     col1, col2, col3 = st.columns(3, gap="medium")
@@ -652,7 +651,7 @@ def render_prediction(train_ref, pipe, eval_data=None):
         )
 
     st.markdown("<div style='height: 6px;'></div>", unsafe_allow_html=True)
-    if st.button("⚡ Predict Price", type="primary"):
+    if st.button("Predict Price", type="primary"):
         try:
             eng_val = None if unknown_eng else engine_input
             validated, details = cr.validate_prediction_inputs(
@@ -750,7 +749,7 @@ def render_prediction(train_ref, pipe, eval_data=None):
 def render_recommendation(catalog, options, pipe):
     render_top_bar("Car Recommendation")
 
-    st.title("Car Recommendation 🔍")
+    st.title("Car Recommendation")
     st.caption("Find matching vehicles ranked safely by estimated value for your budget and preferences.")
 
     with st.container(border=True):
@@ -926,7 +925,7 @@ def _style_axis(ax):
 def render_performance(eval_data, pipe, model_config):
     render_top_bar("Model Performance")
 
-    st.title("Model Performance & Evaluation Summary 📊")
+    st.title("Model Performance & Evaluation Summary")
     metrics_json = eval_data["final_test_metrics"]
     tm = metrics_json["test_metrics"]
 
@@ -1107,7 +1106,7 @@ def main():
     if "current_page" not in st.session_state:
         st.session_state["current_page"] = "Home"
 
-    st.sidebar.markdown("## AutoWorth AI 🚗")
+    st.sidebar.markdown("## AutoWorth AI")
     st.sidebar.caption("UK Used Car Valuation & Recommender")
     selected = st.sidebar.radio("Navigation", pages, key="current_page")
 
